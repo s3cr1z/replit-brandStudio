@@ -52,30 +52,40 @@ const ThemePreview = ({ theme, onShare, onInstall }: ThemePreviewProps) => {
             variant="outline" 
             size="sm"
             onClick={onShare}
-            className="flex items-center"
+            className="flex items-center gap-2 bg-gradient-to-b from-muted/50 to-muted hover:from-muted/70 hover:to-muted/50 transition-all group"
           >
-            <Share2 className="h-4 w-4 mr-2" />
-            <span>Share</span>
+            <Share2 className="h-4 w-4 group-hover:scale-110 transition-transform" />
+            <span className="font-medium">Share</span>
           </Button>
           
           <div className="flex items-center">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm" className="rounded-r-none border-r-0">
-                  <i className={`${selectedIDEOption.icon} ${selectedIDEOption.color} mr-2`}></i>
-                  <span>{selectedIDEOption.name}</span>
-                  <ChevronDown className="h-3 w-3 ml-2 opacity-70" />
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="relative group rounded-r-none border-r-0 bg-gradient-to-b from-muted/50 to-muted hover:from-muted/70 hover:to-muted/50 transition-all"
+                >
+                  <span className="flex items-center gap-2">
+                    <i className={`${selectedIDEOption.icon} ${selectedIDEOption.color} text-base`}></i>
+                    <span className="text-sm font-medium">{selectedIDEOption.name}</span>
+                  </span>
+                  <ChevronDown className="h-3 w-3 ml-2 opacity-70 group-hover:translate-y-0.5 transition-transform" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
+              <DropdownMenuContent align="end" className="min-w-[140px] p-1">
                 {ideOptions.map((option) => (
                   <DropdownMenuItem 
                     key={option.id} 
                     onClick={() => handleIDESelect(option.id as IDEType)}
-                    className="cursor-pointer"
+                    className={`cursor-pointer flex items-center gap-2 my-0.5 rounded-md text-sm px-3 py-2 hover:bg-primary/10 
+                      ${selectedIDE === option.id ? 'bg-primary/10 font-medium' : ''}`}
                   >
-                    <i className={`${option.icon} ${option.color} mr-2`}></i>
+                    <i className={`${option.icon} ${option.color} text-base`}></i>
                     <span>{option.name}</span>
+                    {selectedIDE === option.id && (
+                      <div className="ml-auto h-1.5 w-1.5 rounded-full bg-primary"></div>
+                    )}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
@@ -83,11 +93,14 @@ const ThemePreview = ({ theme, onShare, onInstall }: ThemePreviewProps) => {
             
             <Button 
               size="sm" 
-              className="rounded-l-none"
+              className="rounded-l-none relative group overflow-hidden transition-all duration-300 shadow-md hover:shadow-lg bg-primary hover:bg-primary/90"
               onClick={() => onInstall(selectedIDE)}
             >
-              <ExternalLink className="h-4 w-4 mr-2" />
-              <span>Install</span>
+              <span className="flex items-center gap-2 relative z-10">
+                <span className="font-medium">Install</span>
+                <ExternalLink className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+              </span>
+              <div className="absolute inset-0 bg-gradient-to-tr from-primary/0 to-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             </Button>
           </div>
         </div>
