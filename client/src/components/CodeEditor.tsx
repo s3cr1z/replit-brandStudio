@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { type ThemeWithColors } from "@shared/schema";
 import { javascriptExample } from "@/lib/code-examples";
+import { cn } from "@/lib/utils";
 
 interface CodeEditorProps {
   theme: ThemeWithColors;
@@ -68,7 +69,7 @@ const CodeEditor = ({ theme }: CodeEditorProps) => {
   return (
     <div 
       ref={editorRef}
-      className="h-full bg-white dark:bg-gray-900 rounded-lg shadow-lg overflow-hidden flex flex-col border border-gray-200 dark:border-gray-800"
+      className="h-full rounded-xl shadow-lg overflow-hidden flex flex-col border border-border"
       style={{ backgroundColor: theme.colors.background }}
     >
       {/* VS Code Title Bar */}
@@ -76,7 +77,7 @@ const CodeEditor = ({ theme }: CodeEditorProps) => {
         className="px-3 py-2 flex items-center justify-between border-b"
         style={{ 
           backgroundColor: theme.colors.background,
-          borderColor: theme.colors.primary
+          borderColor: 'rgba(255, 255, 255, 0.1)'
         }}
       >
         <div className="flex items-center">
@@ -89,8 +90,12 @@ const CodeEditor = ({ theme }: CodeEditorProps) => {
             className="text-xs"
             style={{ color: theme.colors.foreground }}
           >
-            main.js - VS Code Theme Explorer
+            main.js - Theme Studio Preview
           </span>
+        </div>
+        
+        <div className="flex items-center space-x-1">
+          <span className="text-xs px-1.5 py-0.5 rounded" style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)', color: theme.colors.foreground }}>JavaScript</span>
         </div>
       </div>
       
@@ -98,58 +103,70 @@ const CodeEditor = ({ theme }: CodeEditorProps) => {
       <div className="flex-1 flex">
         {/* Activity Bar */}
         <div 
-          className="w-12 flex flex-col items-center py-3 space-y-5"
+          className="w-10 flex flex-col items-center py-3 space-y-5"
           style={{ backgroundColor: theme.colors.activityBar }}
         >
-          <i className="ri-file-list-line text-gray-400 hover:text-white"></i>
-          <i className="ri-search-line text-gray-400 hover:text-white"></i>
-          <i className="ri-git-branch-line text-gray-400 hover:text-white"></i>
-          <i className="ri-bug-line text-gray-400 hover:text-white"></i>
-          <i className="ri-extension-line text-gray-400 hover:text-white"></i>
+          <div className="h-5 w-1 rounded-r" style={{ backgroundColor: theme.colors.primary }}></div>
+          <i className="ri-file-list-line" style={{ color: theme.colors.foreground }}></i>
+          <i className="ri-search-line opacity-60" style={{ color: theme.colors.foreground }}></i>
+          <i className="ri-git-branch-line opacity-60" style={{ color: theme.colors.foreground }}></i>
+          <i className="ri-bug-line opacity-60" style={{ color: theme.colors.foreground }}></i>
+          <i className="ri-extension-line opacity-60" style={{ color: theme.colors.foreground }}></i>
         </div>
         
         {/* Side Bar */}
         <div 
-          className="w-64 border-r overflow-y-auto"
+          className="w-52 border-r overflow-y-auto"
           style={{ 
             backgroundColor: theme.colors.sideBar,
-            borderColor: theme.colors.primary,
+            borderColor: 'rgba(255, 255, 255, 0.1)',
             color: theme.colors.foreground
           }}
         >
           <div className="p-3">
             <div 
-              className="text-xs uppercase font-semibold mb-2"
+              className="text-xs uppercase font-medium mb-3 flex items-center justify-between"
               style={{ color: theme.colors.foreground }}
             >
-              Explorer
+              <span className="opacity-70">EXPLORER</span>
+              <i className="ri-more-fill opacity-60" style={{ color: theme.colors.foreground }}></i>
             </div>
-            <div className="ml-2">
-              <div className="flex items-center text-sm py-1">
-                <i className="ri-folder-line mr-2 text-gray-500"></i>
-                <span>src</span>
+            <div className="space-y-1">
+              <div 
+                className="flex items-center rounded-md px-2 py-1"
+                style={{ backgroundColor: 'rgba(255, 255, 255, 0.06)' }}
+              >
+                <i className="ri-folder-line mr-2 opacity-70" style={{ color: theme.colors.foreground }}></i>
+                <span className="text-xs font-medium">Project</span>
               </div>
-              <div className="ml-4">
-                <div className="flex items-center text-sm py-1">
-                  <i className="ri-javascript-line mr-2 text-yellow-500"></i>
-                  <span style={{ color: theme.colors.primary }}>main.js</span>
+              
+              <div className="ml-3 mt-1 space-y-1">
+                <div className="flex items-center text-xs py-1">
+                  <i className="ri-folder-line mr-2 opacity-70" style={{ color: theme.colors.foreground }}></i>
+                  <span className="opacity-90">src</span>
                 </div>
-                <div className="flex items-center text-sm py-1">
-                  <i className="ri-html5-line mr-2 text-orange-500"></i>
-                  <span>index.html</span>
+                <div className="ml-4 space-y-0.5">
+                  <div className="flex items-center text-xs py-0.5">
+                    <i className="ri-javascript-line mr-2 text-yellow-500"></i>
+                    <span style={{ color: theme.colors.primary }}>main.js</span>
+                  </div>
+                  <div className="flex items-center text-xs py-0.5">
+                    <i className="ri-html5-line mr-2 text-orange-500"></i>
+                    <span className="opacity-90">index.html</span>
+                  </div>
+                  <div className="flex items-center text-xs py-0.5">
+                    <i className="ri-css3-line mr-2 text-blue-500"></i>
+                    <span className="opacity-90">style.css</span>
+                  </div>
                 </div>
-                <div className="flex items-center text-sm py-1">
-                  <i className="ri-css3-line mr-2 text-blue-500"></i>
-                  <span>style.css</span>
+                <div className="flex items-center text-xs py-0.5">
+                  <i className="ri-file-list-line mr-2 opacity-70" style={{ color: theme.colors.foreground }}></i>
+                  <span className="opacity-90">package.json</span>
                 </div>
-              </div>
-              <div className="flex items-center text-sm py-1">
-                <i className="ri-file-list-line mr-2 text-gray-500"></i>
-                <span>package.json</span>
-              </div>
-              <div className="flex items-center text-sm py-1">
-                <i className="ri-markdown-line mr-2 text-gray-500"></i>
-                <span>README.md</span>
+                <div className="flex items-center text-xs py-0.5">
+                  <i className="ri-markdown-line mr-2 opacity-70" style={{ color: theme.colors.foreground }}></i>
+                  <span className="opacity-90">README.md</span>
+                </div>
               </div>
             </div>
           </div>
@@ -163,27 +180,32 @@ const CodeEditor = ({ theme }: CodeEditorProps) => {
             color: theme.colors.foreground
           }}
         >
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex space-x-2">
+              <div className="px-2 py-0.5 text-xs rounded-md opacity-70" style={{ backgroundColor: 'rgba(255, 255, 255, 0.06)' }}>main.js</div>
+            </div>
+          </div>
           <pre dangerouslySetInnerHTML={{ __html: javascriptExample }} />
         </div>
       </div>
       
       {/* Status Bar */}
       <div 
-        className="px-3 py-1 text-xs flex justify-between items-center"
+        className="px-3 py-1.5 text-xs flex justify-between items-center"
         style={{ 
           backgroundColor: theme.colors.primary,
           color: "white"
         }}
       >
         <div className="flex items-center space-x-3">
-          <span>main branch</span>
-          <span><i className="ri-error-warning-line mr-1"></i> 0 <i className="ri-information-line ml-2 mr-1"></i> 0</span>
+          <span className="flex items-center"><i className="ri-git-branch-line mr-1"></i> main</span>
+          <span className="flex items-center"><i className="ri-error-warning-line mr-1"></i> 0 <i className="ri-information-line ml-2 mr-1"></i> 0</span>
         </div>
         <div className="flex items-center space-x-3">
           <span>Ln 42, Col 18</span>
           <span>Spaces: 2</span>
           <span>UTF-8</span>
-          <span>JavaScript</span>
+          <span className="flex items-center"><i className="ri-javascript-line mr-1"></i> JavaScript</span>
         </div>
       </div>
     </div>

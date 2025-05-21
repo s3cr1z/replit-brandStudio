@@ -42,29 +42,29 @@ const ThemeSidebar = ({
   };
 
   return (
-    <div className="w-1/4 bg-gray-50 dark:bg-gray-800 overflow-y-auto p-4 border-r border-gray-200 dark:border-gray-700">
-      <div className="mb-4">
+    <div className="w-72 bg-card border-r border-border overflow-hidden flex flex-col">
+      <div className="p-4 border-b border-border">
         <div className="relative">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
             type="text"
             placeholder="Search themes..."
-            className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full pl-10 pr-4 py-2 rounded-lg bg-muted border-0"
             onChange={(e) => onSearchChange(e.target.value)}
           />
         </div>
       </div>
       
-      <div className="mb-4">
-        <h2 className="font-semibold text-lg mb-2 text-gray-900 dark:text-gray-100">Brands</h2>
+      <div className="p-4 border-b border-border">
+        <h2 className="font-medium text-sm text-muted-foreground mb-3">BRANDS</h2>
         <div className="flex flex-wrap gap-2">
           {brands.map((brand) => (
             <button
               key={brand.id}
-              className={`px-3 py-1 rounded-full text-sm ${
+              className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                 activeBrand === brand.id
-                  ? "bg-blue-600 text-white"
-                  : "bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200"
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-muted hover:bg-muted/80 text-foreground"
               }`}
               onClick={() => handleBrandFilter(brand.id)}
             >
@@ -74,20 +74,20 @@ const ThemeSidebar = ({
         </div>
       </div>
       
-      <div className="space-y-3">
+      <div className="flex-1 overflow-y-auto p-3 space-y-2">
         {isLoading ? (
           // Loading skeletons
           Array.from({ length: 5 }).map((_, index) => (
-            <div key={index} className="bg-white dark:bg-gray-700 rounded-lg p-3 shadow-sm">
+            <div key={index} className="bg-card rounded-lg p-3 border border-border">
               <div className="flex justify-between items-start mb-2">
                 <Skeleton className="h-5 w-32" />
                 <Skeleton className="h-4 w-16" />
               </div>
               <div className="flex space-x-1 mb-2">
-                <Skeleton className="w-6 h-6 rounded-full" />
-                <Skeleton className="w-6 h-6 rounded-full" />
-                <Skeleton className="w-6 h-6 rounded-full" />
-                <Skeleton className="w-6 h-6 rounded-full" />
+                <Skeleton className="w-5 h-5 rounded-full" />
+                <Skeleton className="w-5 h-5 rounded-full" />
+                <Skeleton className="w-5 h-5 rounded-full" />
+                <Skeleton className="w-5 h-5 rounded-full" />
               </div>
               <Skeleton className="h-4 w-full" />
             </div>
@@ -102,13 +102,13 @@ const ThemeSidebar = ({
             />
           ))
         ) : (
-          <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+          <div className="text-center py-8 text-muted-foreground">
             No themes found matching your criteria.
           </div>
         )}
       </div>
       
-      <div className="mt-6">
+      <div className="p-4 border-t border-border mt-auto">
         <Button 
           variant="outline" 
           className="w-full"

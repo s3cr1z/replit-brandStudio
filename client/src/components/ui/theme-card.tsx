@@ -1,5 +1,6 @@
 import { type ThemeWithColors } from "@shared/schema";
 import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
 
 interface ThemeCardProps {
   theme: ThemeWithColors;
@@ -19,29 +20,32 @@ export function ThemeCard({ theme, isSelected, onClick }: ThemeCardProps) {
   return (
     <div 
       className={cn(
-        "theme-card bg-white dark:bg-gray-800 rounded-lg p-3 cursor-pointer shadow-sm transition-all hover:translate-y-[-5px] hover:shadow-md",
-        isSelected && "ring-2 ring-blue-500"
+        "theme-card bg-card border border-border rounded-lg p-3 cursor-pointer transition-all hover:shadow-md",
+        isSelected && "ring-1 ring-primary border-primary"
       )}
       onClick={onClick}
     >
       <div className="flex justify-between items-start mb-2">
-        <h3 className="font-medium text-gray-900 dark:text-white">{theme.name}</h3>
+        <h3 className="font-medium text-sm text-foreground">{theme.name}</h3>
         {(theme.isNew || theme.popularity > 10) && (
-          <span className="text-xs px-2 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-gray-800 dark:text-gray-200">
+          <Badge variant="secondary" className="text-[10px] px-1.5 py-0 font-normal">
             {theme.isNew ? "New" : "Popular"}
-          </span>
+          </Badge>
         )}
       </div>
-      <div className="flex space-x-1 mb-2">
+      <div className="flex space-x-1.5 mb-2">
         {colorPreview.map((color, index) => (
           <div 
             key={index} 
-            className="w-6 h-6 rounded-full" 
+            className={cn(
+              "w-5 h-5 rounded-full border border-border",
+              isSelected && index === 0 && "ring-1 ring-primary"
+            )}
             style={{ backgroundColor: color }}
           />
         ))}
       </div>
-      <p className="text-xs text-gray-500 dark:text-gray-400">{theme.description}</p>
+      <p className="text-xs text-muted-foreground line-clamp-2">{theme.description}</p>
     </div>
   );
 }

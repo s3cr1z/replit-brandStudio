@@ -9,7 +9,7 @@ import ShareModal from "@/components/ShareModal";
 import RequestModal from "@/components/RequestModal";
 import { ThemeWithColors, IDEType } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
-import { generateShareUrl } from "@/lib/theme-export";
+import { generateShareUrl, generateInstallUrl } from "@/lib/theme-export";
 
 const Home = () => {
   const [showShareModal, setShowShareModal] = useState(false);
@@ -90,55 +90,60 @@ const Home = () => {
     }
   };
 
-  const handleExportTheme = async (ide: IDEType) => {
+  const handleInstallTheme = async (ide: IDEType) => {
     if (!selectedTheme) return;
     
     try {
       // Increment popularity when exporting
       await apiRequest("POST", `/api/themes/${selectedTheme.id}/popularity`);
       
-      // In a real app, this would generate and download a theme file
-      // For now, just show a toast success message
+      const installUrl = generateInstallUrl(selectedTheme.id, ide);
+      
+      // In a real app, this would open the appropriate IDE URL
+      window.open(installUrl, '_blank');
+      
       toast({
-        title: "Theme exported successfully",
-        description: `${selectedTheme.name} has been exported for ${ide}`,
+        title: "Theme installation initiated",
+        description: `${selectedTheme.name} installation started for ${ide}`,
       });
     } catch (error) {
       toast({
-        title: "Export failed",
-        description: "There was an error exporting the theme",
+        title: "Installation failed",
+        description: "There was an error opening the installation link",
         variant: "destructive",
       });
     }
   };
 
   return (
-    <div className="flex flex-col h-screen">
+    <div className="flex flex-col h-screen bg-background">
       {/* Header */}
-      <header className="bg-white dark:bg-gray-800 shadow-md px-6 py-4 flex justify-between items-center">
+      <header className="bg-card border-b border-border px-4 py-2 flex justify-between items-center">
         <div className="flex items-center">
-          <i className="ri-code-s-slash-line text-blue-500 dark:text-blue-400 text-3xl mr-2"></i>
-          <h1 className="text-xl font-semibold text-gray-900 dark:text-white">VS Code Theme Explorer</h1>
+          <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center mr-3">
+            <i className="ri-code-s-slash-line text-white text-lg"></i>
+          </div>
+          <h1 className="text-lg font-semibold text-foreground">Theme Studio</h1>
         </div>
         
-        <div className="flex items-center space-x-4">
-          <div className="flex items-center">
-            <span className="mr-2 text-gray-700 dark:text-gray-300">Light</span>
-            <label className="relative inline-flex items-center cursor-pointer">
-              <input 
-                type="checkbox"
-                checked={isDark}
-                onChange={toggleTheme}
-                className="sr-only peer"
-              />
-              <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
-            </label>
-            <span className="ml-2 text-gray-700 dark:text-gray-300">Dark</span>
+        <div className="flex items-center space-x-3">
+          <div className="flex items-center bg-muted p-1 rounded-full">
+            <button 
+              className={`px-3 py-1 rounded-full text-sm transition-colors ${!isDark ? "bg-white text-foreground shadow-sm" : "text-muted-foreground"}`}
+              onClick={() => isDark && toggleTheme()}
+            >
+              Light
+            </button>
+            <button 
+              className={`px-3 py-1 rounded-full text-sm transition-colors ${isDark ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground"}`}
+              onClick={() => !isDark && toggleTheme()}
+            >
+              Dark
+            </button>
           </div>
           
-          <button className="flex items-center bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded">
-            <i className="ri-github-fill mr-2"></i>
-            <span>Login with GitHub</span>
+          <button className="w-8 h-8 rounded-full bg-muted flex items-center justify-center">
+            <i className="ri-settings-4-line text-foreground"></i>
           </button>
         </div>
       </header>
@@ -161,7 +166,7 @@ const Home = () => {
           <ThemePreview
             theme={selectedTheme}
             onShare={handleShareTheme}
-            onExport={handleExportTheme}
+            onInstall={handleInstallTheme}
           />
         )}
       </main>

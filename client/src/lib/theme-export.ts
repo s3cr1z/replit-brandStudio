@@ -10,7 +10,7 @@ export function generateShareUrl(themeId: number): string {
 export function generateInstallUrl(themeId: number, ide: IDEType): string {
   switch (ide) {
     case 'vscode':
-      // VS Code extension URL format
+      // VS Code extension URL format (would be a real extension ID/name in production)
       return `vscode:extension/install-theme?id=${themeId}`;
     case 'cursor':
       // Cursor extension URL format
