@@ -23,12 +23,12 @@ const Home = () => {
   const params = useParams<{ id: string }>();
 
   // Fetch all themes
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError } = useQuery<{ themes: ThemeWithColors[] }>({
     queryKey: ["/api/themes"],
   });
 
   // Filter themes based on search, brand, and dark/light mode
-  const filteredThemes = data?.themes.filter((theme: ThemeWithColors) => {
+  const filteredThemes = data?.themes?.filter((theme: ThemeWithColors) => {
     const matchesSearch = searchQuery === "" || 
       theme.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       theme.description.toLowerCase().includes(searchQuery.toLowerCase());
@@ -44,7 +44,7 @@ const Home = () => {
     // If we have themes and there's an ID in the URL, load that theme
     if (data?.themes && params.id) {
       const themeId = parseInt(params.id);
-      const themeFromUrl = data.themes.find((t: ThemeWithColors) => t.id === themeId);
+      const themeFromUrl = data.themes.find((t) => t.id === themeId);
       
       if (themeFromUrl) {
         setSelectedTheme(themeFromUrl);
@@ -53,18 +53,18 @@ const Home = () => {
     // If we have themes but no theme is selected yet, select the first one
     else if (data?.themes?.length > 0 && !selectedTheme) {
       // Find the first theme that matches the current dark/light mode
-      const defaultTheme = data.themes.find((t: ThemeWithColors) => t.isDark === isDark);
+      const defaultTheme = data.themes.find((t) => t.isDark === isDark);
       if (defaultTheme) {
         setSelectedTheme(defaultTheme);
       }
     }
-  }, [data, params.id, isDark]);
+  }, [data, params.id, isDark, selectedTheme]);
 
   // When dark/light mode changes, update the selected theme
   useEffect(() => {
     if (selectedTheme && data?.themes) {
       // Find the matching theme with opposite dark/light mode
-      const matchingTheme = data.themes.find((t: ThemeWithColors) => 
+      const matchingTheme = data.themes.find((t) => 
         t.brand === selectedTheme.brand && t.isDark === isDark
       );
       
@@ -72,7 +72,7 @@ const Home = () => {
         setSelectedTheme(matchingTheme);
       }
     }
-  }, [isDark]);
+  }, [isDark, selectedTheme, data]);
 
   const handleThemeSelect = (theme: ThemeWithColors) => {
     setSelectedTheme(theme);
