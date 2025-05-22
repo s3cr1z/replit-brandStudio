@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/Home";
 import IllustratedThemes from "@/pages/IllustratedThemes";
+import CarbonThemeEditor from "@/pages/CarbonThemeEditor";
 import NotFound from "@/pages/not-found";
 
 // Navigation component
@@ -23,6 +24,9 @@ function Navigation() {
           <Link href="/illustrated">
             <span className="hover:text-primary transition-colors cursor-pointer">Illustrated Themes</span>
           </Link>
+          <Link href="/carbon-editor/1">
+            <span className="hover:text-primary transition-colors cursor-pointer">Carbon Editor</span>
+          </Link>
         </div>
       </div>
     </nav>
@@ -37,6 +41,7 @@ function Router() {
         <Route path="/" component={Home} />
         <Route path="/theme/:id" component={Home} />
         <Route path="/illustrated" component={IllustratedThemes} />
+        <Route path="/carbon-editor/:id" component={CarbonThemeEditor} />
         <Route component={NotFound} />
       </Switch>
     </>

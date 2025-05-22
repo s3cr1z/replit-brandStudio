@@ -1,0 +1,105 @@
+/* Carbon Design System Gradient Input Styling */
+
+.carbon-input-wrapper {
+  position: relative;
+  margin-bottom: 1.5rem;
+  transition: all 0.2s ease;
+}
+
+/* AI Gradient effects based on Carbon Design System */
+.carbon-ai-gradient {
+  position: relative;
+}
+
+.carbon-ai-gradient::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1;
+  border-radius: 2px 2px 0 0;
+}
+
+/* High confidence AI gradient - blue to purple */
+.carbon-ai-high::before {
+  background: linear-gradient(90deg, #0F62FE 0%, #8A3FFC 100%);
+}
+
+/* Medium confidence AI gradient - teal to blue */
+.carbon-ai-medium::before {
+  background: linear-gradient(90deg, #08BDBA 0%, #0F62FE 100%);
+}
+
+/* Low confidence AI gradient - yellow to orange */
+.carbon-ai-low::before {
+  background: linear-gradient(90deg, #FDD13A 0%, #FC6B00 100%);
+}
+
+/* AI indicator badge */
+.carbon-ai-indicator {
+  position: absolute;
+  top: -22px;
+  right: 0;
+  font-size: 0.75rem;
+  color: #525252;
+}
+
+.confidence-badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 1rem;
+  font-weight: 500;
+  font-size: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.confidence-badge.high {
+  background-color: rgba(15, 98, 254, 0.1);
+  color: #0F62FE;
+}
+
+.confidence-badge.medium {
+  background-color: rgba(8, 189, 186, 0.1);
+  color: #08BDBA;
+}
+
+.confidence-badge.low {
+  background-color: rgba(253, 209, 58, 0.1);
+  color: #FC6B00;
+}
+
+/* Color input styling */
+.carbon-color-input {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.color-picker {
+  height: 2.5rem;
+  width: 2.5rem;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* Focus state enhancement */
+.carbon-input-wrapper:focus-within {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Hover effect for AI indicators */
+.carbon-input-wrapper:hover .carbon-ai-indicator {
+  opacity: 1;
+}
+
+/* Transition effects */
+.carbon-input-wrapper,
+.carbon-ai-indicator,
+.confidence-badge {
+  transition: all 0.2s ease;
+}
