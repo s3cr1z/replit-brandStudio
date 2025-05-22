@@ -1,9 +1,48 @@
 /* Carbon Design System Gradient Input Styling */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 
 .carbon-input-wrapper {
   position: relative;
   margin-bottom: 1.5rem;
+  font-family: 'IBM Plex Sans', sans-serif;
+  width: 100%;
+}
+
+/* Base input styling */
+.carbon-input {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.carbon-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #525252;
+  margin-bottom: 0.5rem;
+}
+
+.carbon-text-input {
+  height: 2.5rem;
+  padding: 0 1rem;
+  background-color: #ffffff;
+  border: 1px solid #8d8d8d;
+  border-radius: 0;
+  font-size: 0.875rem;
+  width: 100%;
+  color: #161616;
   transition: all 0.2s ease;
+}
+
+.carbon-text-input:focus {
+  outline: 2px solid #0f62fe;
+  outline-offset: -2px;
+}
+
+.carbon-helper-text {
+  font-size: 0.75rem;
+  color: #6f6f6f;
+  margin-top: 0.25rem;
 }
 
 /* AI Gradient effects based on Carbon Design System */
@@ -77,11 +116,11 @@
   gap: 0.5rem;
 }
 
-.color-picker {
+.carbon-color-picker {
   height: 2.5rem;
   width: 2.5rem;
   padding: 0;
-  border: none;
+  border: 1px solid #8d8d8d;
   background: none;
   cursor: pointer;
 }
@@ -89,7 +128,6 @@
 /* Focus state enhancement */
 .carbon-input-wrapper:focus-within {
   transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
 }
 
 /* Hover effect for AI indicators */
@@ -100,6 +138,20 @@
 /* Transition effects */
 .carbon-input-wrapper,
 .carbon-ai-indicator,
-.confidence-badge {
+.confidence-badge,
+.carbon-text-input {
   transition: all 0.2s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .carbon-color-input {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  
+  .carbon-color-picker {
+    margin-top: 0.5rem;
+  }
 }
