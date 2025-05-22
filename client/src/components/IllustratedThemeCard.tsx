@@ -129,7 +129,7 @@ const GitHubIllustration: React.FC<IllustrationProps> = ({ colors, isDark }) => 
 );
 
 // Spotify Illustration
-const SpotifyIllustration = ({ colors, isDark }) => (
+const SpotifyIllustration: React.FC<IllustrationProps> = ({ colors, isDark }) => (
   <div className="w-full h-full relative" style={{ backgroundColor: colors.background }}>
     <svg width="100%" height="100%" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
       {/* Sound waves */}
@@ -174,7 +174,7 @@ const SpotifyIllustration = ({ colors, isDark }) => (
 );
 
 // Dropbox Illustration
-const DropboxIllustration = ({ colors, isDark }) => (
+const DropboxIllustration: React.FC<IllustrationProps> = ({ colors, isDark }) => (
   <div className="w-full h-full relative" style={{ backgroundColor: colors.background }}>
     <svg width="100%" height="100%" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
       {/* Clouds */}
@@ -219,7 +219,7 @@ const DropboxIllustration = ({ colors, isDark }) => (
 );
 
 // IBM Illustration
-const IBMIllustration = ({ colors, isDark }) => (
+const IBMIllustration: React.FC<IllustrationProps> = ({ colors, isDark }) => (
   <div className="w-full h-full relative" style={{ backgroundColor: colors.background }}>
     <svg width="100%" height="100%" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
       {/* IBM iconic stripes pattern */}
@@ -275,7 +275,7 @@ const IBMIllustration = ({ colors, isDark }) => (
 );
 
 // TryHackMe Illustration
-const TryHackMeIllustration = ({ colors, isDark }) => (
+const TryHackMeIllustration: React.FC<IllustrationProps> = ({ colors, isDark }) => (
   <div className="w-full h-full relative" style={{ backgroundColor: colors.background }}>
     <svg width="100%" height="100%" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
       {/* Digital grid background */}
@@ -325,7 +325,7 @@ const TryHackMeIllustration = ({ colors, isDark }) => (
 );
 
 // Default Illustration as a fallback
-const DefaultIllustration = ({ colors, isDark }) => (
+const DefaultIllustration: React.FC<IllustrationProps> = ({ colors, isDark }) => (
   <div className="w-full h-full relative" style={{ backgroundColor: colors.background }}>
     <svg width="100%" height="100%" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="200" cy="150" r="80" fill={colors.primary} fillOpacity="0.2" />
