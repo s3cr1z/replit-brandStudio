@@ -2,6 +2,8 @@ import { useEffect, useRef } from "react";
 import { type ThemeWithColors } from "@shared/schema";
 import { javascriptExample } from "@/lib/code-examples";
 import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
+import { AnimatedColorTransition, AnimatedTextColorTransition } from "./AnimatedThemeTransition";
 
 interface CodeEditorProps {
   theme: ThemeWithColors;
@@ -67,56 +69,117 @@ const CodeEditor = ({ theme }: CodeEditorProps) => {
   }, [theme]);
 
   return (
-    <div 
+    <motion.div 
       ref={editorRef}
       className="h-full rounded-xl shadow-lg overflow-hidden flex flex-col border border-border"
+      initial={false}
+      animate={{
+        backgroundColor: theme.colors.background,
+        transition: { duration: 0.6, ease: "easeInOut" }
+      }}
       style={{ backgroundColor: theme.colors.background }}
     >
       {/* VS Code Title Bar */}
-      <div 
+      <motion.div 
         className="px-3 py-2 flex items-center justify-between border-b"
+        initial={false}
+        animate={{
+          backgroundColor: theme.colors.background,
+          borderColor: 'rgba(255, 255, 255, 0.1)',
+          transition: { duration: 0.6 }
+        }}
         style={{ 
           backgroundColor: theme.colors.background,
           borderColor: 'rgba(255, 255, 255, 0.1)'
         }}
       >
         <div className="flex items-center">
-          <div className="flex space-x-2 mr-4">
-            <div className="w-3 h-3 rounded-full bg-red-500"></div>
-            <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-            <div className="w-3 h-3 rounded-full bg-green-500"></div>
-          </div>
-          <span 
-            className="text-xs"
-            style={{ color: theme.colors.foreground }}
+          <motion.div 
+            className="flex space-x-2 mr-4"
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.3, delay: 0.1 }}
           >
+            <motion.div 
+              className="w-3 h-3 rounded-full bg-red-500"
+              whileHover={{ scale: 1.2 }}
+              transition={{ type: "spring", stiffness: 400, damping: 10 }}
+            />
+            <motion.div 
+              className="w-3 h-3 rounded-full bg-yellow-500"
+              whileHover={{ scale: 1.2 }}
+              transition={{ type: "spring", stiffness: 400, damping: 10 }}
+            />
+            <motion.div 
+              className="w-3 h-3 rounded-full bg-green-500"
+              whileHover={{ scale: 1.2 }}
+              transition={{ type: "spring", stiffness: 400, damping: 10 }}
+            />
+          </motion.div>
+          <AnimatedTextColorTransition color={theme.colors.foreground} className="text-xs">
             main.js - Theme Studio Preview
-          </span>
+          </AnimatedTextColorTransition>
         </div>
         
         <div className="flex items-center space-x-1">
-          <span className="text-xs px-1.5 py-0.5 rounded" style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)', color: theme.colors.foreground }}>JavaScript</span>
+          <motion.span 
+            className="text-xs px-1.5 py-0.5 rounded" 
+            initial={false}
+            animate={{
+              backgroundColor: 'rgba(255, 255, 255, 0.1)',
+              color: theme.colors.foreground,
+              transition: { duration: 0.4 }
+            }}
+            style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)', color: theme.colors.foreground }}
+          >
+            JavaScript
+          </motion.span>
         </div>
-      </div>
+      </motion.div>
       
       {/* VS Code Interface */}
       <div className="flex-1 flex">
         {/* Activity Bar */}
-        <div 
+        <AnimatedColorTransition
+          color={theme.colors.activityBar}
           className="w-10 flex flex-col items-center py-3 space-y-5"
-          style={{ backgroundColor: theme.colors.activityBar }}
         >
-          <div className="h-5 w-1 rounded-r" style={{ backgroundColor: theme.colors.primary }}></div>
-          <i className="ri-file-list-line" style={{ color: theme.colors.foreground }}></i>
-          <i className="ri-search-line opacity-60" style={{ color: theme.colors.foreground }}></i>
-          <i className="ri-git-branch-line opacity-60" style={{ color: theme.colors.foreground }}></i>
-          <i className="ri-bug-line opacity-60" style={{ color: theme.colors.foreground }}></i>
-          <i className="ri-extension-line opacity-60" style={{ color: theme.colors.foreground }}></i>
-        </div>
+          <motion.div 
+            className="h-5 w-1 rounded-r" 
+            initial={false}
+            animate={{
+              backgroundColor: theme.colors.primary,
+              transition: { duration: 0.5 }
+            }}
+            style={{ backgroundColor: theme.colors.primary }}
+          />
+          <AnimatedTextColorTransition color={theme.colors.foreground}>
+            <i className="ri-file-list-line" />
+          </AnimatedTextColorTransition>
+          <AnimatedTextColorTransition color={theme.colors.foreground} className="opacity-60">
+            <i className="ri-search-line" />
+          </AnimatedTextColorTransition>
+          <AnimatedTextColorTransition color={theme.colors.foreground} className="opacity-60">
+            <i className="ri-git-branch-line" />
+          </AnimatedTextColorTransition>
+          <AnimatedTextColorTransition color={theme.colors.foreground} className="opacity-60">
+            <i className="ri-bug-line" />
+          </AnimatedTextColorTransition>
+          <AnimatedTextColorTransition color={theme.colors.foreground} className="opacity-60">
+            <i className="ri-extension-line" />
+          </AnimatedTextColorTransition>
+        </AnimatedColorTransition>
         
         {/* Side Bar */}
-        <div 
+        <motion.div 
           className="w-52 border-r overflow-y-auto"
+          initial={false}
+          animate={{
+            backgroundColor: theme.colors.sideBar,
+            borderColor: 'rgba(255, 255, 255, 0.1)',
+            color: theme.colors.foreground,
+            transition: { duration: 0.5 }
+          }}
           style={{ 
             backgroundColor: theme.colors.sideBar,
             borderColor: 'rgba(255, 255, 255, 0.1)',
@@ -126,29 +189,49 @@ const CodeEditor = ({ theme }: CodeEditorProps) => {
           <div className="p-3">
             <div 
               className="text-xs uppercase font-medium mb-3 flex items-center justify-between"
-              style={{ color: theme.colors.foreground }}
             >
-              <span className="opacity-70">EXPLORER</span>
-              <i className="ri-more-fill opacity-60" style={{ color: theme.colors.foreground }}></i>
+              <AnimatedTextColorTransition color={theme.colors.foreground} className="opacity-70">
+                EXPLORER
+              </AnimatedTextColorTransition>
+              <AnimatedTextColorTransition color={theme.colors.foreground} className="opacity-60">
+                <i className="ri-more-fill" />
+              </AnimatedTextColorTransition>
             </div>
             <div className="space-y-1">
-              <div 
+              <motion.div 
                 className="flex items-center rounded-md px-2 py-1"
+                initial={false}
+                animate={{
+                  backgroundColor: 'rgba(255, 255, 255, 0.06)',
+                  transition: { duration: 0.4 }
+                }}
                 style={{ backgroundColor: 'rgba(255, 255, 255, 0.06)' }}
+                whileHover={{ backgroundColor: 'rgba(255, 255, 255, 0.1)' }}
               >
-                <i className="ri-folder-line mr-2 opacity-70" style={{ color: theme.colors.foreground }}></i>
+                <AnimatedTextColorTransition color={theme.colors.foreground} className="opacity-70">
+                  <i className="ri-folder-line mr-2" />
+                </AnimatedTextColorTransition>
                 <span className="text-xs font-medium">Project</span>
-              </div>
+              </motion.div>
               
-              <div className="ml-3 mt-1 space-y-1">
+              <motion.div 
+                className="ml-3 mt-1 space-y-1"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.3, delay: 0.2, staggerChildren: 0.05 }}
+              >
                 <div className="flex items-center text-xs py-1">
-                  <i className="ri-folder-line mr-2 opacity-70" style={{ color: theme.colors.foreground }}></i>
+                  <AnimatedTextColorTransition color={theme.colors.foreground} className="opacity-70">
+                    <i className="ri-folder-line mr-2" />
+                  </AnimatedTextColorTransition>
                   <span className="opacity-90">src</span>
                 </div>
                 <div className="ml-4 space-y-0.5">
                   <div className="flex items-center text-xs py-0.5">
                     <i className="ri-javascript-line mr-2 text-yellow-500"></i>
-                    <span style={{ color: theme.colors.primary }}>main.js</span>
+                    <AnimatedTextColorTransition color={theme.colors.primary}>
+                      main.js
+                    </AnimatedTextColorTransition>
                   </div>
                   <div className="flex items-center text-xs py-0.5">
                     <i className="ri-html5-line mr-2 text-orange-500"></i>
@@ -160,21 +243,31 @@ const CodeEditor = ({ theme }: CodeEditorProps) => {
                   </div>
                 </div>
                 <div className="flex items-center text-xs py-0.5">
-                  <i className="ri-file-list-line mr-2 opacity-70" style={{ color: theme.colors.foreground }}></i>
+                  <AnimatedTextColorTransition color={theme.colors.foreground} className="opacity-70">
+                    <i className="ri-file-list-line mr-2" />
+                  </AnimatedTextColorTransition>
                   <span className="opacity-90">package.json</span>
                 </div>
                 <div className="flex items-center text-xs py-0.5">
-                  <i className="ri-markdown-line mr-2 opacity-70" style={{ color: theme.colors.foreground }}></i>
+                  <AnimatedTextColorTransition color={theme.colors.foreground} className="opacity-70">
+                    <i className="ri-markdown-line mr-2" />
+                  </AnimatedTextColorTransition>
                   <span className="opacity-90">README.md</span>
                 </div>
-              </div>
+              </motion.div>
             </div>
           </div>
-        </div>
+        </motion.div>
         
         {/* Editor */}
-        <div 
+        <motion.div 
           className="flex-1 overflow-y-auto code-editor p-4 font-mono text-sm"
+          initial={false}
+          animate={{
+            backgroundColor: theme.colors.background,
+            color: theme.colors.foreground,
+            transition: { duration: 0.5 }
+          }}
           style={{ 
             backgroundColor: theme.colors.background,
             color: theme.colors.foreground
@@ -182,16 +275,36 @@ const CodeEditor = ({ theme }: CodeEditorProps) => {
         >
           <div className="flex items-center justify-between mb-2">
             <div className="flex space-x-2">
-              <div className="px-2 py-0.5 text-xs rounded-md opacity-70" style={{ backgroundColor: 'rgba(255, 255, 255, 0.06)' }}>main.js</div>
+              <motion.div 
+                className="px-2 py-0.5 text-xs rounded-md opacity-70" 
+                initial={false}
+                animate={{
+                  backgroundColor: 'rgba(255, 255, 255, 0.06)',
+                  transition: { duration: 0.4 }
+                }}
+                style={{ backgroundColor: 'rgba(255, 255, 255, 0.06)' }}
+              >
+                main.js
+              </motion.div>
             </div>
           </div>
-          <pre dangerouslySetInnerHTML={{ __html: javascriptExample }} />
-        </div>
+          <motion.pre 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4, delay: 0.2 }}
+            dangerouslySetInnerHTML={{ __html: javascriptExample }} 
+          />
+        </motion.div>
       </div>
       
       {/* Status Bar */}
-      <div 
+      <motion.div 
         className="px-3 py-1.5 text-xs flex justify-between items-center"
+        initial={false}
+        animate={{
+          backgroundColor: theme.colors.primary,
+          transition: { duration: 0.4 }
+        }}
         style={{ 
           backgroundColor: theme.colors.primary,
           color: "white"
@@ -207,8 +320,8 @@ const CodeEditor = ({ theme }: CodeEditorProps) => {
           <span>UTF-8</span>
           <span className="flex items-center"><i className="ri-javascript-line mr-1"></i> JavaScript</span>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };
 
