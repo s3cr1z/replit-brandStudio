@@ -125,10 +125,12 @@ export class DatabaseStorage implements IStorage {
         popularity: 0
       };
       
+      console.log('Creating theme:', dbTheme.name);
       const [result] = await db.insert(themes).values(dbTheme).returning();
+      console.log('Theme created successfully:', result.id);
       return mapThemeToBooleans(result);
     } catch (error) {
-      console.error('Error creating theme:', error);
+      console.error('Error creating theme:', error, insertTheme);
       throw error;
     }
   }
@@ -164,6 +166,7 @@ export class DatabaseStorage implements IStorage {
     try {
       // Check if we already have themes
       const existingThemes = await db.select({ count: sql<number>`count(*)` }).from(themes);
+      console.log('Database check - themes count:', existingThemes[0].count);
       
       if (existingThemes[0].count === 0) {
         console.log('Seeding initial themes...');
